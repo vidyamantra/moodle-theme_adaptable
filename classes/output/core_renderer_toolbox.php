@@ -304,7 +304,10 @@ trait core_renderer_toolbox {
             } else {
                 // Nasty hack to replace the grades with the direct url.
                 if (strpos($bits[1], '/grade/report/mygrades.php') !== false) {
-                    $bits[1] = user_mygrades_url();
+                    // Moodle 5.3 moved this function to core\user.
+                    $bits[1] = method_exists(\core\user::class, 'mygrades_url')
+                        ? \core\user::mygrades_url()
+                        : user_mygrades_url();
                 }
 
                 // Make sure the url is a moodle url.

@@ -185,3 +185,67 @@ body {
         transition-property: margin-left, margin-right;
     }
 }
+
+// From Moodle 5.3, Boost places the drawers beside its centred .main-inner on these pages, using this function.
+// Adaptable has no .main-inner and its content is wider, so keep the drawers at the viewport edges.
+// Older versions already do that, and these rules would stop their slide animation.
+@if function-exists(drawer-left-anchor) {
+    @include media-breakpoint-up(lg) {
+        .pagelayout-standard,
+        body.limitedwidth {
+            .drawer {
+                &.drawer-left,
+                &.drawer-right {
+                    height: calc(100vh - var(--sticky-footer-total-height, 0px));
+                    max-height: none;
+                    padding-bottom: 0;
+                    top: 0;
+                }
+            }
+
+            // The ID outranks the drawer positions that course formats set for Boost, such as those of Tiles.
+            #page-wrapper .drawer {
+                &.drawer-left {
+                    left: 0 !important;
+                    right: auto !important;
+                }
+
+                &.drawer-right {
+                    left: auto !important;
+                    right: 0 !important;
+                }
+            }
+
+            .drawer-toggles {
+                .drawer-toggler {
+                    top: 175px;
+                }
+
+                .drawer-left-toggle {
+                    left: 0 !important;
+                    right: auto !important;
+                }
+
+                .drawer-right-toggle {
+                    left: auto !important;
+                    right: 0 !important;
+                }
+            }
+
+            #page.drawers {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+
+                &.show-drawer-left {
+                    margin-left: $drawer-left-width;
+                    padding-left: 0;
+                }
+
+                &.show-drawer-right {
+                    margin-right: $drawer-right-width;
+                    padding-right: 0;
+                }
+            }
+        }
+    }
+}
