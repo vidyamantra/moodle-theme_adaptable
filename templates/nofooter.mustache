@@ -30,10 +30,12 @@
 }}
 {{{output.standard_after_main_region_html}}}
 
+{{! Inside #page. #page-wrapper is only as tall as the window, so HTML after it would lie behind the content of a longer page. }}
+<div class="px-3 pb-2">
+{{{output.standard_end_of_body_html}}}
+</div>
 </div>{{! End #page. }}
 </div>{{! End #page-wrapper. }}
-
-{{{output.standard_end_of_body_html}}}
 
 {{#customjsfiles}}
 <script src="{{.}}"></script>

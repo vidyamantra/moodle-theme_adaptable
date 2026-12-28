@@ -33,7 +33,7 @@ defined('MOODLE_INTERNAL') || die;
 $plugin->component = 'theme_adaptable';
 
 // Adaptable version date (YYYYMMDDrr where rr is the release number).
-$plugin->version = 2025040814;
+$plugin->version = 2025040814.01;
 
 $plugin->requires = 2025041400.00; // 5.0 (Build: 20250414).  phpcs:ignore Squiz.PHP.CommentedOutCode.Found
 
